@@ -1,0 +1,29 @@
+CREATE TABLE author_tbl (
+    author_code   NUMBER(5)      NOT NULL,
+    author_name   VARCHAR2(20)   NOT NULL,
+    contact_no    NUMBER(10),
+    CONSTRAINT pk_author PRIMARY KEY (author_code)
+);
+
+
+CREATE TABLE book_tbl (
+    isbn          VARCHAR2(10)   NOT NULL,
+    book_title    VARCHAR2(20)   NOT NULL,
+    book_type     CHAR(1)        NOT NULL,
+    author_code   NUMBER(5),
+    book_cost     NUMBER(8,2)    NOT NULL,
+    CONSTRAINT pk_book PRIMARY KEY (isbn),
+    CONSTRAINT fk_book_author FOREIGN KEY (author_code)
+        REFERENCES author_tbl(author_code)
+);
+
+
+
+INSERT INTO author_tbl (author_code, author_name, contact_no)
+VALUES (1, 'Robin Sharma', 8800799224);
+
+INSERT INTO author_tbl (author_code, author_name, contact_no)
+VALUES (2, 'Narayana', 9971935000);
+
+INSERT INTO author_tbl (author_code, author_name, contact_no)
+VALUES (3, 'Paulo Coelho', 1234567890);
